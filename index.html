@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H. NETHUM RASHMINA | Sri Lanka's No.1 Coding School</title>
+    <style>
+        /* Modern Premium UI Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e1b4b 0%, #311042 50%, #0f172a 100%);
+            color: #fff;
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 4px solid #38bdf8;
+        }
+
+        header h1 {
+            font-size: 3.2rem;
+            margin-bottom: 12px;
+            font-weight: 800;
+            background: linear-gradient(to right, #38bdf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            color: #38bdf8;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 40px;
+        }
+
+        /* Profile Card Design */
+        .profile-card {
+            background: #1e293b;
+            padding: 40px 25px;
+            border-radius: 24px;
+            text-align: center;
+            height: fit-content;
+            border: 1px solid #334155;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .profile-card img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #38bdf8;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+        }
+
+        .profile-card h2 {
+            font-size: 1.6rem;
+            color: #f8fafc;
+            margin-bottom: 8px;
+        }
+
+        .profile-card .role {
+            font-size: 0.9rem;
+            color: #38bdf8;
+            background: #0f172a;
+            padding: 5px 15px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            text-align: left;
+        }
+
+        .contact-info strong {
+            color: #38bdf8;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* Content Area & Navigation */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid #334155;
+        }
+
+        .tab-navigation {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            background: #0f172a;
+            padding: 6px;
+            border-radius: 14px;
+            width: fit-content;
+        }
+
+        .tab-btn {
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: transparent;
+            color: #94a3b8;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+
+        /* Glowing Step Buttons Grid */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .step-button {
+            background: #0f172a;
+            border: 1px solid #334155;
+            padding: 20px 15px;
+            border-radius: 14px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .step-button:hover {
+            border-color: #38bdf8;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.15);
+        }
+
+        .step-num {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #c084fc;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .step-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #f8fafc;
+        }
+
+        /* Dynamic Pop-up Modal Box */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: #1e293b;
+            border: 1px solid #475569;
+            padding: 35px;
+            border-radius: 20px;
+            max-width: 650px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 1.8rem; color: #94a3b8; cursor: pointer;
+        }
+
+        .close-btn:hover { color: #ef4444; }
+        .modal h3 { font-size: 1.6rem; color: #38bdf8; margin-bottom: 15px; }
+        .modal p { color: #cbd5e1; font-size: 1.05rem; margin-bottom: 20px; }
+
+        pre {
+            background: #0f172a; padding: 15px; border-radius: 10px;
+            overflow-x: auto; border: 1px solid #334155;
+            color: #38bdf8; font-family: 'Courier New', Courier, monospace;
+        }
+
+        footer {
+            text-align: center; padding: 40px 20px; background: #0f172a;
+            color: #64748b; margin-top: 60px; border-top: 1px solid #334155;
+        }
+
+        @media (max-width: 900px) {
+            .container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>H. NETHUM RASHMINA</h1>
+        <p>🚀 Sri Lanka's No.1 Coding School 🚀</p>
+    </header>
+
+    <div class="container">
+        <div class="profile-card">
+            <img src="nethum.jpg.jpg" alt="H. Nethum Rashmina">
+            <h2>Nethum Rashmina</h2>
+            <div class="role">Founder & CEO</div>
+            <div class="contact-info">
+                <p><strong>Email Address</strong>nethumrashmina1212@gmail.com</p>
+                <p><strong>Phone Number</strong>0753903279</p>
+                <p><strong>Location</strong>Sri Lanka</p>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div class="card">
+                <h2>Interactive Web Development Curriculum</h2>
+                <p>Master frontend architecture with our structural 20-step courses inspired directly by top industry standards. Select a tab below to unlock practical lessons instantly.</p>
+                
+                <div class="tab-navigation">
+                    <button class="tab-btn active" onclick="switchTab('html')">HTML5 (20 Steps)</button>
+                    <button class="tab-btn" onclick="switchTab('css')">CSS3 (20 Steps)</button>
+                </div>
+
+                <div id="html-steps" class="steps-grid">
+                    <script>
+                        const htmlTitles = [
+                            "HTML Introduction", "HTML Editors", "HTML Basic Elements", "HTML Attributes",
+                            "HTML Headings", "HTML Paragraphs", "HTML Text Styles", "HTML Formatting",
+                            "HTML Comments", "HTML Colors", "HTML CSS Integration", "HTML Hyperlinks",
+                            "HTML Images", "HTML Tables", "HTML Lists", "HTML Block & Inline",
+                            "HTML Classes", "HTML Id Attribute", "HTML Iframes", "HTML File Paths"
+                        ];
+                        htmlTitles.forEach((title, index) => {
+                            let stepNum = String(index + 1).padStart(2, '0');
+                            document.write(`
+                                <button class="step-button" onclick="openLesson('html-${index + 1}')">
+                                    <span class="step-num">Step ${stepNum}</span>
+                                    <span class="step-title">${title}</span>
+                                </button>
+                            `);
+                        });
+                    </script>
+                </div>
+
+                <div id="css-steps" class="steps-grid" style="display: none;">
+                    <script>
+                        const cssTitles = [
+                            "CSS Introduction", "CSS Syntax Rules", "CSS Selectors", "CSS How To Add",
+                            "CSS Backgrounds", "CSS Borders", "CSS Margins", "CSS Padding",
+                            "CSS Height & Width", "CSS Box Model", "CSS Outline", "CSS Text Effects",
+                            "CSS Font Families", "CSS Link Styling", "CSS List Layouts", "CSS Tables style",
+                            "CSS Display Property", "CSS Max-width Concept", "CSS Position Property", "CSS Overflow Control"
+                        ];
+                        cssTitles.forEach((title, index) => {
+                            let stepNum = String(index + 1).padStart(2, '0');
+                            document.write(`
+                                <button class="step-button" onclick="openLesson('css-${index + 1}')">
+                                    <span class="step-num">Step ${stepNum}</span>
+                                    <span class="step-title">${title}</span>
+                                </button>
+                            `);
+                        });
+                    </script>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="lessonModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle">Lesson Title</h3>
+            <p id="modalDescription">Lesson description loaded dynamically.</p>
+            <pre id="modalCode"><code id="codeArea">// Source code example</code></pre>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 H. NETHUM RASHMINA. All Rights Reserved. Sri Lanka's No.1 Coding School.</p>
+    </footer>
+
+    <script>
+        // Full Dataset for 20 HTML and 20 CSS steps
+        const database = {
+            // HTML Database
+            'html-1': { title: 'HTML Introduction', desc: 'HTML is the standard markup language for creating Web pages.', code: '<!DOCTYPE html>\n<html>\n<body>\n  <h1>Welcome</h1>\n</body>\n</html>' },
+            'html-2': { title: 'HTML Editors', desc: 'Learn to write HTML using professional text editors like VS Code or Notepad.', code: '' },
+            'html-3': { title: 'HTML Basic Elements', desc: 'An element is everything from the start tag to the end tag.', code: '<h1>My First Heading</h1>\n<p>My first paragraph.</p>' },
+            'html-4': { title: 'HTML Attributes', desc: 'Attributes provide additional configuration details about elements.', code: '<a href="https://w3schools.com">Visit W3Schools</a>' },
+            'html-5': { title: 'HTML Headings', desc: 'HTML headings are defined with tags from h1 to h6 tags.', code: '<h1>Most Important</h1>\n<h6>Least Important</h6>' },
+            'html-6': { title: 'HTML Paragraphs', desc: 'The paragraph tag defines a simple block element for prose text.', code: '<p>This is paragraph layout text.</p>' },
+            'html-7': { title: 'HTML Text Styles', desc: 'The style attribute sets global configuration properties inline.', code: '<p style="color:blue;">Blue text custom style.</p>' },
+            'html-8': { title: 'HTML Formatting', desc: 'HTML contains specific elements for defining textual formatting styles.', code: '<strong>Bold Text</strong>\n<em>Italic Text</em>' },
+            'html-9': { title: 'HTML Comments', desc: 'Comments are not displayed by the browser, helpful for code documentation.', code: '' },
+            'html-10': { title: 'HTML Colors', desc: 'Colors are defined using pre-configured text values or rgb/hex parameters.', code: '<h1 style="background-color:Tomato;">Tomato</h1>' },
+            'html-11': { title: 'HTML CSS Integration', desc: 'CSS can be added to HTML via Inline, Internal, or External systems.', code: '<link rel="stylesheet" href="styles.css">' },
+            'html-12': { title: 'HTML Hyperlinks', desc: 'Links allow web visitors to click their way from page to page smoothly.', code: '<a href="page2.html" target="_blank">Next Page</a>' },
+            'html-13': { title: 'HTML Images', desc: 'Images are linked structurally using the source link and alternative parameters.', code: '<img src="img.jpg" alt="Logo" width="500" height="600">' },
+            'html-14': { title: 'HTML Tables', desc: 'Tables allow web developers to arrange data into structural grids.', code: '<table>\n  <tr><th>Name</th></tr>\n  <tr><td>Nethum</td></tr>\n</table>' },
+            'html-15': { title: 'HTML Lists', desc: 'Lists allow developers to group a set of related items together.', code: '<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n</ul>' },
+            'html-16': { title: 'HTML Block & Inline', desc: 'Every element has a default display value depending on its type.', code: '<div>Block Element</div>\n<span>Inline Element</span>' },
+            'html-17': { title: 'HTML Classes', desc: 'The class attribute is used to specify a shared identifier pattern.', code: '<div class="city">Colombo</div>' },
+            'html-18': { title: 'HTML Id Attribute', desc: 'The id attribute specifies a unique identifier config for an element.', code: '<div id="unique-header">Top Area</div>' },
+            'html-19': { title: 'HTML Iframes', desc: 'An iframe is used to display a nested webpage inside your main webpage.', code: '<iframe src="demo.html" title="Iframe Demo"></iframe>' },
+            'html-20': { title: 'HTML File Paths', desc: 'A file path describes the structural address location of your resource folders.', code: '<img src="images/picture.jpg" alt="Graphic">' },
+
+            // CSS Database
+            'css-1': { title: 'CSS Introduction', desc: 'CSS is used to format layout presentation styles across your website.', code: 'body {\n  color: white;\n}' },
+            'css-2': { title: 'CSS Syntax Rules', desc: 'A CSS rule-set consists of a selector target and a declaration block.', code: 'selector {\n  property: value;\n}' },
+            'css-3': { title: 'CSS Selectors', desc: 'Selectors declare which components elements get customized styles.', code: '#myId {\n  background: yellow;\n}' },
+            'css-4': { title: 'CSS How To Add', desc: 'Integrate rulesets globally using external link stylesheets configuration.', code: '/* In external file style.css */\nbody { margin: 0; }' },
+            'css-5': { title: 'CSS Backgrounds', desc: 'Background properties manage color layouts or background image visuals.', code: 'body {\n  background-color: #222;\n}' },
+            'css-6': { title: 'CSS Borders', desc: 'Border configurations manage border widths, line types, and color styles.', code: 'div {\n  border: 2px solid red;\n}' },
+            'css-7': { title: 'CSS Margins', desc: 'Margins clear structural spacing layout blocks outside of specified borders.', code: 'p {\n  margin: 20px;\n}' },
+            'css-8': { title: 'CSS Padding', desc: 'Padding handles dynamic structural interior content space generation.', code: 'p {\n  padding: 15px;\n}' },
+            'css-9': { title: 'CSS Height & Width', desc: 'The dimension configs control element spacing limits explicitly.', code: 'div {\n  height: 100px;\n  width: 50%;\n}' },
+            'css-10': { title: 'CSS Box Model', desc: 'All visible HTML components represent structural rectangular content boxes.', code: 'div {\n  box-sizing: border-box;\n}' },
+            'css-11': { title: 'CSS Outline', desc: 'An outline is a line drawn outside the border edge for visibility enhancement.', code: 'p {\n  outline: 2px solid green;\n}' },
+            'css-12': { title: 'CSS Text Effects', desc: 'Properties control text alignment modification, letter adjustments, or spacing.', code: 'h1 {\n  text-align: center;\n  text-transform: uppercase;\n}' },
+            'css-13': { title: 'CSS Font Families', desc: 'Font property setups control font style selections globally.', code: 'p {\n  font-family: Arial, sans-serif;\n}' },
+            'css-14': { title: 'CSS Link Styling', desc: 'Links can be styled based on interaction state changes (hover, active, visited).', code: 'a:hover {\n  color: red;\n}' },
+            'css-15': { title: 'CSS List Layouts', desc: 'Configure bullet list design layouts or icon indicators values.', code: 'ul {\n  list-style-type: square;\n}' },
+            'css-16': { title: 'CSS Tables style', desc: 'Enhance table grid visual formats using custom pad structural designs.', code: 'table, td, th {\n  border-collapse: collapse;\n}' },
+            'css-17': { title: 'CSS Display Property', desc: 'Control hidden toggles layout or switch element rendering definitions.', code: 'span {\n  display: block;\n}' },
+            'css-18': { title: 'CSS Max-width Concept', desc: 'Improves responsive scaling handling across smaller layout viewports.', code: 'img {\n  max-width: 100%;\n  height: auto;\n}' },
+            'css-19': { title: 'CSS Position Property', desc: 'Specifies target positioning methods used for elements layout flow.', code: 'div {\n  position: absolute;\n  top: 50px;\n}' },
+            'css-20': { title: 'CSS Overflow Control', desc: 'Manages presentation clipping metrics whenever text limits spill outside boundaries.', code: 'div {\n  overflow: scroll;\n}' }
+        };
+
+        function switchTab(course) {
+            const htmlSteps = document.getElementById('html-steps');
+            const cssSteps = document.getElementById('css-steps');
+            const tabs = document.querySelectorAll('.tab-btn');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            if(course === 'html') {
+                htmlSteps.style.display = 'grid';
+                cssSteps.style.display = 'none';
+                tabs[0].classList.add('active');
+            } else {
+                htmlSteps.style.display = 'none';
+                cssSteps.style.display = 'grid';
+                tabs[1].classList.add('active');
+            }
+        }
+
+        function openLesson(id) {
+            const modal = document.getElementById('lessonModal');
+            const data = database[id];
+            if(data) {
+                document.getElementById('modalTitle').innerText = data.title;
+                document.getElementById('modalDescription').innerText = data.desc;
+                document.getElementById('codeArea').innerText = data.code;
+                modal.style.display = 'flex';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('lessonModal').style.display = 'none';
+        }
+
+        window.onclick = function(e) {
+            const modal = document.getElementById('lessonModal');
+            if (e.target == modal) modal.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
